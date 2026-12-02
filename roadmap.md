@@ -6,3 +6,4 @@
 - [x] Remove the shelf section and make the mic ripple while recording or speaking.
 - [x] Recolor the app to a white background with black halftone dots and one lime accent.
 - [x] Verify the new theme, ripple, and mobile layout in the live preview.
+- [x] Add a quick price calculator in the space below the worker cards.

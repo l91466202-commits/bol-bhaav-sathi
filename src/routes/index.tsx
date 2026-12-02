@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Mic, Search, Square, Volume2, VolumeX, Sparkles, Package, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ShopHeader } from '@/components/shop-header';
+import { ShopCalculator } from '@/components/shop-calculator';
 import { productsQuery, useLiveProducts } from '@/lib/shop-query';
 import { matchProduct, speakPrice, transcribe } from '@/lib/shop.functions';
 import { productTotal, weightInput } from '@/lib/shop-rules';
@@ -100,6 +101,7 @@ function Worker() {
       </section>
     </div>
     {error && <p role="alert" className="mt-5 rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{error}</p>}
+    <ShopCalculator/>
     {history.length > 0 && <section className="mt-8"><div className="mb-4 flex items-center justify-between"><h2 className="text-base font-semibold">Recent checks</h2><span className="text-xs text-muted-foreground">This session</span></div><div className="grid gap-3 sm:grid-cols-3">{history.flatMap(id => products.filter(p => p.id === id)).map(p => <Button key={p.id} variant="ghost" disabled={busy || recording} className="h-auto justify-between whitespace-normal rounded-2xl border border-border bg-card p-4 text-left hover:border-primary/60 hover:bg-secondary" onClick={() => search(p.name)}><span className="flex min-w-0 items-center gap-3"><span className="tile-icon flex size-11 shrink-0 items-center justify-center rounded-xl"><Package size={20}/></span><span className="min-w-0"><span className="block text-sm font-semibold text-foreground">{p.name}</span><span className="mt-1 block text-xs text-muted-foreground">₹{p.price} / {p.price_unit}</span></span></span><ArrowUpRight className="shrink-0 text-muted-foreground"/></Button>)}</div></section>}
     <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground"><span>Made for the everyday shopkeeper.</span><span className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-primary"/>Smart matching with Gemini</span></footer>
   </main></div>;
