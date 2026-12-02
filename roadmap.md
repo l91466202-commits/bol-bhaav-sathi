@@ -7,3 +7,4 @@
 - [x] Recolor the app to a white background with black halftone dots and one lime accent.
 - [x] Verify the new theme, ripple, and mobile layout in the live preview.
 - [x] Add a quick price calculator in the space below the worker cards.
+- [x] Name the app Jarvis and show it in a cursive script in the header.

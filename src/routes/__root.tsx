@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Smart Shop Price Checker" },
+      { title: "Jarvis — Shop Price Assistant" },
       { name: "description", content: "Your shop prices, just a word away." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Smart Shop Price Checker" },
+      { property: "og:title", content: "Jarvis — Shop Price Assistant" },
       { property: "og:description", content: "Your shop prices, just a word away." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -92,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,

@@ -11,7 +11,7 @@ import { matchProduct, speakPrice, transcribe } from '@/lib/shop.functions';
 import { productTotal, weightInput } from '@/lib/shop-rules';
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: 'Smart Shop — Price Checker' }, { name: 'description', content: 'Check your shop prices by voice or text in Hindi and English.' }, { property: 'og:title', content: 'Smart Shop Price Checker' }, { property: 'og:description', content: 'Your shop prices, just a word away.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
+  head: () => ({ meta: [{ title: 'Jarvis — Shop Price Assistant' }, { name: 'description', content: 'Check your shop prices by voice or text in Hindi and English.' }, { property: 'og:title', content: 'Jarvis — Shop Price Assistant' }, { property: 'og:description', content: 'Your shop prices, just a word away.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery), component: Worker,
 });
 function Worker() {
@@ -55,7 +55,7 @@ function Worker() {
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4"><div className="inline-flex items-center gap-2 text-sm text-muted-foreground"><span className="size-2 rounded-full bg-primary"/>Shop counter <span className="mx-1 text-border">/</span> Worker view</div><span className="flex items-center gap-2 rounded-full bg-card border border-border px-3.5 py-1.5 text-xs font-medium text-primary"><span className="size-1.5 rounded-full bg-primary"/>Live catalog · {products.length} products</span></div>
     <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
       <section className="lime-hero flex flex-col justify-between rounded-[28px] p-6 sm:p-8" aria-live="polite">
-        <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-lime-muted"><span>{liveResult ? 'Matched Price' : 'Smart Shop Price'}</span><span className="inline-flex items-center gap-1.5 rounded-full bg-lime-pill px-3 py-1 text-[11px] font-medium text-primary"><Sparkles className="size-3.5"/>Live</span></div>
+        <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-lime-muted"><span>{liveResult ? 'Matched Price' : 'Jarvis Price'}</span><span className="inline-flex items-center gap-1.5 rounded-full bg-lime-pill px-3 py-1 text-[11px] font-medium text-primary"><Sparkles className="size-3.5"/>Live</span></div>
         <div className="my-6 text-center sm:text-left">
           {liveResult ? <>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-lime-pill/12 px-3 py-1 text-xs font-semibold text-lime-ink"><Check size={14}/>{liveResult.name}</div>

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { ShopHeader } from '@/components/shop-header';
 import { productsQuery, useLiveProducts } from '@/lib/shop-query';
 import { unlockShop, saveProduct, deleteProduct } from '@/lib/shop.functions';
-export const Route = createFileRoute('/admin')({ head: () => ({ meta: [{ title: 'Owner Catalog — Smart Shop' }, { name: 'description', content: 'Securely manage your shop products and prices.' }, { property: 'og:title', content: 'Smart Shop Owner Catalog' }, { property: 'og:description', content: 'Manage shop products with live price updates.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery), component: Admin });
+export const Route = createFileRoute('/admin')({ head: () => ({ meta: [{ title: 'Owner Catalog — Jarvis' }, { name: 'description', content: 'Securely manage your shop products and prices.' }, { property: 'og:title', content: 'Jarvis Owner Catalog' }, { property: 'og:description', content: 'Manage shop products with live price updates.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery), component: Admin });
 function Admin() {
   const { data: products } = useSuspenseQuery(productsQuery); useLiveProducts(); const client = useQueryClient();
   const unlock = useServerFn(unlockShop), save = useServerFn(saveProduct), remove = useServerFn(deleteProduct);
