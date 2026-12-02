@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { createClient } from '@supabase/supabase-js';
 import { streamChatCompletion } from '@lovable.dev/ai-gateway';
 import { z } from 'zod';
-import { exactProduct, productInput, validPin } from './shop-rules';
+import { exactProduct, productInput, productTotal, validPin, weightInput } from './shop-rules';
 
 async function readProducts() {
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
@@ -14,9 +14,9 @@ async function readProducts() {
     headers.set('apikey', key);
     return fetch(input, { ...init, headers });
   } } });
-  const items: { id: string; name: string; price: number }[] = [];
+  const items: { id: string; name: string; price: number; price_unit: 'piece' | 'kg' }[] = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await client.from('products').select('id,name,price').order('name').order('id').range(from, from + 999);
+    const { data, error } = await client.from('products').select('id,name,price,price_unit').order('name').order('id').range(from, from + 999);
     if (error) throw new Error(error.message);
     items.push(...(data ?? []));
     if (!data || data.length < 1000) break;
@@ -28,7 +28,7 @@ export const unlockShop = createServerFn({ method: 'POST' }).inputValidator(z.ob
 export const saveProduct = createServerFn({ method: 'POST' }).inputValidator(productInput.extend({ pin: z.string(), id: z.uuid().optional() })).handler(async ({ data }) => {
   if (!validPin(data.pin, process.env['ADMIN_PIN'])) throw new Error('Incorrect owner PIN.');
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const values = { name: data.name, price: data.price };
+  const values = { name: data.name, price: data.price, price_unit: data.price_unit };
   const query = data.id ? supabaseAdmin.from('products').update(values).eq('id', data.id) : supabaseAdmin.from('products').insert(values);
   const { error } = await query;
   if (error) throw new Error(error.message);
@@ -69,10 +69,14 @@ export const transcribe = createServerFn({ method: 'POST' }).inputValidator((inp
   const output: { text: string } = await response.json();
   return output.text;
 });
-export const speakPrice = createServerFn({ method: 'POST' }).inputValidator(z.object({ id: z.uuid(), language: z.enum(['en', 'hi']) })).handler(async ({ data }) => {
+export const speakPrice = createServerFn({ method: 'POST' }).inputValidator(z.object({ id: z.uuid(), language: z.enum(['en', 'hi']), grams: weightInput.default(1000) })).handler(async ({ data }) => {
   const product = (await readProducts()).find(p => p.id === data.id);
   if (!product) throw new Error('This product is no longer available.');
-  const text = data.language === 'hi' ? `${product.name} की कीमत ${product.price} रुपये है।` : `${product.name} is ${product.price} rupees.`;
+  const total = productTotal(product, data.grams);
+  const weight = data.grams >= 1000 ? `${data.grams / 1000} ${data.language === 'hi' ? 'किलो' : 'kilograms'}` : `${data.grams} ${data.language === 'hi' ? 'ग्राम' : 'grams'}`;
+  const text = product.price_unit === 'kg'
+    ? data.language === 'hi' ? `${product.name} ${product.price} रुपये प्रति किलो है। ${weight} की कीमत ${total} रुपये है।` : `${product.name} is ${product.price} rupees per kilogram. ${weight} costs ${total} rupees.`
+    : data.language === 'hi' ? `${product.name} की कीमत ${total} रुपये है।` : `${product.name} is ${total} rupees.`;
   const response = await fetch('https://api.elevenlabs.io/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': speechKey(), 'Content-Type': 'application/json' }, body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' }) });
   await checkSpeech(response);
   return { audio: Buffer.from(await response.arrayBuffer()).toString('base64') };

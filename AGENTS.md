@@ -34,3 +34,4 @@ use the editor.
 - Keep Gemini matching and ElevenLabs audio in server functions; only accept an exact catalog name and fetch its current price after matching.
 - Use Query-backed catalog loaders and one cleaned-up Realtime subscription per view to sync the public shop catalog.
 - Hold the unlocked PIN only in component memory and never persist it or put it in browser code.
+- Store the pricing unit with each product, default existing rows to piece, and share validated gram-based calculations between displayed and spoken totals to keep weight prices consistent.

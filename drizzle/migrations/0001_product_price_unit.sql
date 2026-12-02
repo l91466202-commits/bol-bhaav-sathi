@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD COLUMN price_unit text NOT NULL DEFAULT 'piece' CHECK (price_unit IN ('piece', 'kg'));

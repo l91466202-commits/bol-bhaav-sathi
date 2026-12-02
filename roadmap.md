@@ -1,3 +1,5 @@
 - [x] Build worker voice and manual price checking with Gemini and ElevenLabs.
 - [x] Build secure PIN owner product management and live catalog updates.
 - [x] Verify product management, matching, speech, and mobile layout.
+- [x] Add per-piece/per-kg product rates and weight-based displayed/spoken totals.
+- [x] Verify owner saving and worker weight selection on mobile and desktop.
