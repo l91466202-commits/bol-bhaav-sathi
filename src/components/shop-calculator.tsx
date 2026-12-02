@@ -47,7 +47,7 @@ export function ShopCalculator() {
     }
   }
 
-  return <section className="mx-auto mt-8 w-full max-w-3xl rounded-[28px] border border-border bg-card p-6 sm:p-8">
+  return <section className="enter-up enter-delay-3 mx-auto mt-8 w-full max-w-3xl rounded-[28px] border border-border bg-card p-6 sm:p-8">
     <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
       <div>
         <div className="flex items-center justify-between gap-3">

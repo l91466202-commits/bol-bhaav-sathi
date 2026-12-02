@@ -8,3 +8,4 @@
 - [x] Verify the new theme, ripple, and mobile layout in the live preview.
 - [x] Add a quick price calculator in the space below the worker cards.
 - [x] Name the app Jarvis and show it in a cursive script in the header.
+- [x] Add smooth entrance, result, hover, focus, and button-press animations.

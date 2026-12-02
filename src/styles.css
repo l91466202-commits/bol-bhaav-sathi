@@ -198,8 +198,50 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 .shop-input:focus { border-color: var(--ring); }
 @keyframes mic-ripple { 0% { transform: scale(0.62); opacity: 0.8; } 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes mic-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-.mic-ripple { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid color-mix(in oklab, var(--primary) 50%, transparent); background: radial-gradient(circle, color-mix(in oklab, var(--primary) 32%, transparent) 0%, transparent 70%); animation: mic-ripple 2.7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; pointer-events: none; }
-.mic-ring-live { border-color: color-mix(in oklab, var(--primary) 88%, transparent); }
+.mic-ripple { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid color-mix(in oklab, var(--primary) 50%, transparent); background: radial-gradient(circle, color-mix(in oklab, var(--primary) 32%, transparent) 0%, transparent 70%); animation: mic-ripple 2.7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; pointer-events: none; will-change: transform, opacity; }
+.mic-ring { transition: border-color 300ms ease, box-shadow 300ms ease; }
+.mic-ring-live { border-color: color-mix(in oklab, var(--primary) 88%, transparent); box-shadow: 0 0 28px color-mix(in oklab, var(--primary) 20%, transparent); }
 .mic-orb-live { animation: mic-breathe 1.8s ease-in-out infinite; }
 .tile-icon { background: var(--accent); color: var(--primary); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+:root { --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1); }
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button, a[href] { touch-action: manipulation; }
+button:not(:disabled), a[href] {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-fluid);
+}
+button:not(:disabled):active, a[href]:active { transform: scale(0.96); transition-duration: 90ms; }
+input { transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease; }
+.shop-input:focus { border-color: var(--ring); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 12%, transparent); }
+.search-shell { transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--ease-fluid); }
+.search-shell:focus-within { border-color: color-mix(in oklab, var(--primary) 65%, transparent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 10%, transparent); }
+.brand-mark { transition: transform 350ms var(--ease-fluid), box-shadow 350ms var(--ease-fluid); }
+.group:hover .brand-mark { transform: rotate(-5deg) scale(1.06); box-shadow: 0 8px 24px color-mix(in oklab, var(--primary) 20%, transparent); }
+
+@keyframes enter-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes enter-scale { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes result-in { from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes soft-pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 28%, transparent); } 50% { opacity: 0.75; box-shadow: 0 0 0 5px transparent; } }
+.enter-up { animation: enter-up 650ms var(--ease-fluid) both; }
+.enter-scale { animation: enter-scale 550ms var(--ease-fluid) both; }
+.enter-delay-1 { animation-delay: 80ms; }
+.enter-delay-2 { animation-delay: 160ms; }
+.enter-delay-3 { animation-delay: 240ms; }
+.result-reveal { animation: result-in 420ms var(--ease-fluid) both; }
+.panel-reveal { animation: enter-scale 320ms var(--ease-fluid) both; }
+.list-reveal { animation: enter-up 400ms var(--ease-fluid) both; }
+.live-dot { animation: soft-pulse 2.4s ease-in-out infinite; }
+.status-pill { transition: background-color 250ms ease, color 250ms ease, transform 250ms var(--ease-fluid); }
+.hover-lift { transition: transform 260ms var(--ease-fluid), border-color 220ms ease, background-color 220ms ease, box-shadow 260ms ease; }
+@media (hover: hover) {
+  button:not(:disabled):hover, a[href]:hover { transform: translateY(-1px); }
+  button:not(:disabled):active, a[href]:active { transform: translateY(0) scale(0.96); }
+  .hover-lift:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--primary) 45%, transparent); box-shadow: 0 14px 30px -22px color-mix(in oklab, var(--primary) 65%, transparent); }
+  .mic-orb:not(.mic-orb-live):hover { transform: scale(1.045); }
+  .mic-orb:not(.mic-orb-live):active { transform: scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
