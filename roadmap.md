@@ -3,3 +3,6 @@
 - [x] Verify product management, matching, speech, and mobile layout.
 - [x] Add per-piece/per-kg product rates and weight-based displayed/spoken totals.
 - [x] Verify owner saving and worker weight selection on mobile and desktop.
+- [x] Remove the shelf section and make the mic ripple while recording or speaking.
+- [x] Recolor the app to a white background with black halftone dots and one lime accent.
+- [x] Verify the new theme, ripple, and mobile layout in the live preview.
