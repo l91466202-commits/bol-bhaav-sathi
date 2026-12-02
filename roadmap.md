@@ -1,0 +1,3 @@
+- [x] Build worker voice and manual price checking with Gemini and ElevenLabs.
+- [x] Build secure PIN owner product management and live catalog updates.
+- [x] Verify product management, matching, speech, and mobile layout.

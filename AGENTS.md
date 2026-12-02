@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Shop implementation
+- Keep catalog reads public and writes server-only with the configured owner PIN checked on every mutation; the PIN view is not a security boundary.
+- Keep Gemini matching and ElevenLabs audio in server functions; only accept an exact catalog name and fetch its current price after matching.
+- Use Query-backed catalog loaders and one cleaned-up Realtime subscription per view to sync the public shop catalog.
+- Hold the unlocked PIN only in component memory and never persist it or put it in browser code.
